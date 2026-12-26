@@ -1,29 +1,31 @@
-# 🧾 Finance & Accounting Auto Resume Builder v2.2
+# 💼 Job Application Applier v2
 
-### Colorful Animated 30 Sections Edition · 200 Roles · 115 Features · 12 Screens
+### Neat Animated Standard Edition · 60 Features · 40 Aspects · 9 Screens
 
 <p align="center">
-  <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1600&q=80" alt="Finance analytics dashboard" width="100%">
+  <img src="https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?auto=format&fit=crop&w=1600&q=80" alt="Job application laptop work" width="100%">
 </p>
 
 <p align="center">
-  <b>🌈 Colorful CSS</b> · <b>✨ Animations</b> · <b>🧩 30 Sections</b> · <b>🧭 Flowchart</b> · <b>🖼 Web Images</b> · <b>📊 Tables</b> · <b>🧹 Neat Mode</b> · <b>📄 PDF Export</b>
+  <b>✨ Animated UI</b> · <b>🧭 Flowchart</b> · <b>🖼 Web Images</b> · <b>📊 Tables</b> · <b>🧩 40 Aspects</b> · <b>🤖 Hybrid Runner</b> · <b>🛡 Manual Gate</b>
 </p>
 
 ---
 
 ## 📌 What is this app?
 
-This is a **Streamlit + GitHub deployable** resume builder made only for **finance and accounting roles**.
+This is a **Streamlit + GitHub deployable** job application applier.
 
-- Select **category**
-- Select **role** from **200 finance and accounting roles**
-- App auto-builds **summary, skills, keywords, tools, experience bullets, achievements and projects**
-- Edit main information like name, email, phone, LinkedIn, companies and education
-- Check **ATS score** against a job description
-- Tailor resume with **JD keyword insertion**
-- Clean resume with **Resume Doctor**
-- Export **PDF, DOCX, TXT, HTML, JSON and ZIP**
+- Upload **Excel or CSV** with job links, company, role and related data
+- App cleans links, removes duplicates and detects portal
+- Profile vault stores your details, resume text, skills and answer bank
+- ATS match checks job description keywords
+- Queue builder creates **queue.json**
+- Local Playwright runner opens browser and auto-fills forms
+- Runner pauses only for **login, captcha, OTP and manual review**
+- Results import back into tracker, Kanban and analytics
+
+> Important: Streamlit Cloud runs the dashboard. Auto-fill runs on your own PC through the local runner, because login cookies, captcha and OTP belong to your browser session.
 
 ---
 
@@ -31,139 +33,151 @@ This is a **Streamlit + GitHub deployable** resume builder made only for **finan
 
 ```mermaid
 flowchart LR
-    A["1<br/>Select Category"] --> B["2<br/>Select Role"]
-    B --> C["3<br/>Auto Build Resume"]
-    C --> D["4<br/>Edit Profile"]
-    D --> E["5<br/>ATS and JD Check"]
-    E --> F{"Score good?"}
-    F -->|No| G["6<br/>Tailor Lab and Resume Doctor"]
-    G --> E
-    F -->|Yes| H["7<br/>Export PDF"]
-    H --> I["Save Version Snapshot"]
+    A["1<br/>Upload Excel"] --> B["2<br/>Map Columns"]
+    B --> C["3<br/>Profile Vault"]
+    C --> D["4<br/>ATS Match"]
+    D --> E["5<br/>Build Queue"]
+    E --> F{"Portal type?"}
+    F -->|Direct ATS| G["Headless Try"]
+    F -->|Login Portal| H["Visible Browser"]
+    G --> I{"Captcha OTP Login?"}
+    I -->|Yes| H
+    I -->|No| J["Fill and Submit"]
+    H --> K["User Solves Gate"]
+    K --> J
+    J --> L["Results CSV"]
+    L --> M["Tracker and Analytics"]
 ```
 
 ### Flow explanation points
 
 | Step | Stage | Explanation | User action |
 |---:|---|---|---|
-| 1 | Select Category | Accounting, Tax, FP&A, Audit, Banking and more | Choose category |
-| 2 | Select Role | 200 finance and accounting roles loaded | Choose exact role |
-| 3 | Auto Build | Summary, skills, bullets, achievements and projects generate | Review content |
-| 4 | Edit Profile | Name, contact, companies, education and languages | Type main info |
-| 5 | ATS Check | JD keywords matched and missing keywords shown | Paste job description |
-| 6 | Tailor | Insert true keywords, clean weak phrases, save versions | Fix resume |
-| 7 | Export | PDF, DOCX, TXT, HTML and ZIP downloads | Download and apply |
+| 1 | Upload Excel | Job links, company, role, JD and deadline load | Upload file |
+| 2 | Map Columns | RapidFuzz fuzzy mapping fixes different column names | Check mapping |
+| 3 | Profile Vault | Name, contact, resume, skills and answers saved | Fill profile |
+| 4 | ATS Match | JD keywords score and missing skills shown | Review match |
+| 5 | Build Queue | Selected jobs become queue.json | Download queue |
+| 6 | Hybrid Runner | Headless for direct ATS, visible for login portals | Run runner.py |
+| 7 | Manual Gate | Captcha, OTP, login and review pause safely | Solve and continue |
+| 8 | Track Results | Status, follow-up, Kanban and analytics update | Import results |
 
 ---
 
-## 🖼 Similar finance images from web URLs
+## 🖼 Similar job images from web URLs
 
-Images are loaded from **Unsplash web URLs** inside the app and README. If one image fails, the app uses a fallback image.
+Images are loaded from **Unsplash web URLs** in this README. They explain the job application mood visually.
 
 | Image | Use for | Preview |
 |---|---|---|
-| Accounting Desk | Accounting Core | <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=600&q=80" width="260"> |
-| Finance Analytics | FP&A and MIS | <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80" width="260"> |
-| Professional Profile | Leadership | <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80" width="260"> |
-| Planning Documents | Audit and Compliance | <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=600&q=80" width="260"> |
-| Interview Ready | Career Growth | <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=600&q=80" width="260"> |
-| Laptop Work | ERP and Excel | <img src="https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?auto=format&fit=crop&w=600&q=80" width="260"> |
+| Laptop Work | Excel upload and runner | <img src="https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?auto=format&fit=crop&w=600&q=80" width="260"> |
+| Finance Analytics | Tracker and analytics | <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80" width="260"> |
+| Professional Profile | Candidate profile | <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80" width="260"> |
+| Planning Documents | Queue and checklist | <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=600&q=80" width="260"> |
+| Interview Ready | Follow-up and interview | <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=600&q=80" width="260"> |
+| Accounting Desk | Finance job applications | <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=600&q=80" width="260"> |
 
 ### Image URL table
 
 | Image | Web URL |
 |---|---|
-| Accounting Desk | https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1200&q=80 |
+| Laptop Work | https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?auto=format&fit=crop&w=1200&q=80 |
 | Finance Analytics | https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80 |
 | Professional Profile | https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1200&q=80 |
 | Planning Documents | https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=80 |
 | Interview Ready | https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1200&q=80 |
-| Laptop Work | https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?auto=format&fit=crop&w=1200&q=80 |
+| Accounting Desk | https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1200&q=80 |
 
 ---
 
-## ✨ Animations
+## ✨ Animated UI standard
 
-| Animation | Where it appears | Effect |
+| Animation or visual | Where | Effect |
 |---|---|---|
-| Hero gradient move | Top banner | Slow moving color gradient |
-| Hero image overlay | Top banner | Finance analytics image behind title |
-| Fade up | Metric cards, point cards, image cards | Content rises smoothly |
-| Pulse dot | Flowchart step numbers | Focus ring around each step |
-| Float | Flowchart arrows | Gentle up and down motion |
-| Hover lift | Cards, images, buttons | Card or button lifts on mouse hover |
-| Animation toggle | Left sidebar | Turn all motion on or off |
+| Gradient hero | Top banner | Professional blue and teal header |
+| Metric cards | Sidebar and screens | Clean KPI cards |
+| Kanban board | Screen 5 Tracker | HTML, CSS and JS status board |
+| Plotly charts | Screen 6 Analytics | Interactive funnel and portal charts |
+| Status colors | Tracker and queue | Applied, manual, skipped and follow-up states |
+| README hero image | This file | Visual job application banner |
+| README image table | This file | Similar images from web URLs |
+| Mermaid flowchart | This file | Full hybrid workflow diagram |
 
 ---
 
-## 🌈 Colorful animated CSS
+## 🧩 40 aspects elaborating the full app
 
-| CSS effect | Where | What moves or changes |
-|---|---|---|
-| Rainbow title | Screen 12 heading | Gradient text moves across colors |
-| Color strip | Below rainbow title | Animated rainbow bar |
-| Marquee strip | Feature ticker | Words move left continuously |
-| Shine card | 30 section cards | White shine sweeps across card |
-| Bounce number | Section number badge | Number gently moves up and down |
-| Wiggle emoji | Section emoji | Emoji rotates slightly |
-| Border glow | Card hover | Color glow ring appears |
-| Animated sidebar | Left menu | Gradient background moves slowly |
-| Fade up | Cards and headings | Content rises with opacity |
-| Hover lift | Images, metrics, buttons | Element lifts and shadow grows |
-| Colorful Mode toggle | Left sidebar | Turn rainbow styling on or off |
-
----
-
-## 🧩 30 sections elaborating the full app
-
-Open **12 · 30 Sections Full Guide** in the app for colorful animated cards, search, group filter, flowchart, images and tables.
-
-| No | Section | Group | Open | Main points |
+| No | Aspect | Group | Open | Main points |
 |---:|---|---|---|---|
-| 1 | 🧾 App Overview | Start Here | All screens | 200 roles, 115 features, 12 screens |
-| 2 | 👥 Who Should Use | Start Here | Screen 1 | Fresher to leadership, India finance focus, Editable dummy content |
-| 3 | 📚 200 Role Library | Roles | Screen 2 | Search roles, Category filter, CSV download |
-| 4 | 🗂 Role Categories | Roles | Screen 1 and 2 | Category first, Role second, Auto content changes |
-| 5 | 🛠 Resume Builder Screen | Build | Screen 1 | Live preview, PDF and DOCX, Completeness meter |
-| 6 | ✍️ Auto Summary | Build | Screen 1 | Editable text, Fresher mode, Career transition bridge |
-| 7 | 🔑 Skills and Keywords | Build | Screen 1 and 7 | ATS keywords, Custom skills, Proficiency matrix |
-| 8 | 💻 Tools and Software | Build | Screen 1 and 2 | ERP tools, Excel and BI, Tax portals |
-| 9 | 📌 Experience Bullets | Build | Screen 1 | Editable bullets, Bullet count control, Separate company bullets |
-| 10 | 🏆 Achievements With Metrics | Build | Screen 1 | Metric examples, Seniority based, Editable results |
-| 11 | 🚀 Projects Section | Build | Screen 1 | Excel projects, Reconciliation projects, Dashboard projects |
-| 12 | 🎓 Certifications and Education | Build | Screen 1 and 10 | Role-wise certs, Custom certs, Roadmap in Screen 10 |
-| 13 | 🎨 Resume Templates | Design | Sidebar and Screen 11 | Color header, Centered classic, ATS Plain for portals |
-| 14 | 🌈 Colorful Animated CSS | Design | All screens | Gradient animation, Shine effect, Hover lift |
-| 15 | 🧹 Neat Mode | Design | Sidebar | 1180px width, More spacing, Sidebar toggle |
-| 16 | ✨ Animations Toggle | Design | Sidebar | Hero motion, Card fade up, Flowchart pulse |
-| 17 | 🎯 ATS and JD Match | ATS | Screen 3 | JD keyword extract, Missing skill finder, Health checker |
-| 18 | 🧲 Advanced Tailor Lab | ATS | Screen 7 | One-click insertion, Synonym matching, Gap explanation |
-| 19 | 📥 Old Resume Import | ATS | Screen 7 | PDF import, DOCX import, Apply extracted profile |
-| 20 | 🩺 Resume Doctor | Quality | Screen 8 | Cleaned bullets, Weak phrase fix, Page-fit estimate |
-| 21 | ✉️ Cover Letter and Emails | Career | Screen 4 and 7 | Role based letter, PDF export, Follow-up ready |
-| 22 | 🔗 LinkedIn Toolkit | Career | Screen 4 and 1 | Headline generator, About generator, QR code |
-| 23 | 🎤 Interview and STAR | Career | Screen 4 and 10 | Role questions, STAR answer, 30-60-90 plan |
-| 24 | 💰 Salary and Roadmap | Career | Screen 10 | Seniority salary, Cert timeline, Weekly learning plan |
-| 25 | 🗃 Versions Clone Bulk | Export | Screen 9 | Version compare, Clone role, Bulk PDF ZIP |
-| 26 | 📦 Export Formats | Export | Screen 1, 6 and 9 | PDF and DOCX, TXT and HTML, All-format ZIP |
-| 27 | 💾 Storage Backup Deploy | Export | Screen 6 | Profile backup, Restore sync, Deploy ZIP |
-| 28 | 📊 Analytics | Insight | Screen 5 | Category chart, Keyword chart, Role keyword map |
-| 29 | 🖼 Visual Guide Images Flowchart | Visual | Screen 11 | Unsplash images, Flowchart steps, Guide tables |
-| 30 | ✅ Full Workflow Checklist | Final | Screen 12 | Truth check, ATS Plain for portal, Version per company |
+| 1 | 💼 App Overview | Start | All screens | Excel to queue to runner to tracker |
+| 2 | 🏗 Hybrid Architecture | Start | Screen 4 and 8 | Streamlit dashboard plus local Playwright runner |
+| 3 | 📥 Excel and CSV Upload | Upload | Screen 1 | Job links, company, role, JD, deadline |
+| 4 | 🧲 Fuzzy Column Mapping | Upload | Screen 1 | RapidFuzz fixes column name variations |
+| 5 | 🔗 URL Clean and Duplicate Removal | Upload | Screen 1 | Normalised links and duplicate job removal |
+| 6 | 🌐 Portal Detection | Upload | Screen 1 | LinkedIn, Naukri, Greenhouse, Lever and more |
+| 7 | ⏰ Deadline Urgency and Priority | Upload | Screen 1 | Urgency label and priority score |
+| 8 | 🚫 Blacklist Companies | Upload | Screen 1 | Skip unwanted companies automatically |
+| 9 | 👤 Profile Vault | Profile | Screen 2 | Name, email, phone, location, LinkedIn |
+| 10 | ✅ Profile Completeness Gate | Profile | Sidebar and Screen 4 | Queue blocked when profile is incomplete |
+| 11 | 📄 Resume Parsing | Profile | Screen 2 | pypdf and DOCX text extraction |
+| 12 | 🔑 Skill Extraction | Profile | Screen 2 | Skills detected from resume text |
+| 13 | 🧠 Answer Bank | Profile | Screen 2 | Notice, salary, why role, relocation answers |
+| 14 | 🗂 Document Vault List | Profile | Screen 2 | Resume and document readiness list |
+| 15 | 🛡 Eligibility and Sensitive Guard | Safety | Screen 2 | Blocks password, OTP, Aadhaar, bank type fields |
+| 16 | 🎯 ATS Keyword Score | Match | Screen 3 | JD keyword match percentage |
+| 17 | 🧩 Missing Skills List | Match | Screen 3 | Skills to add or learn before applying |
+| 18 | ✉️ Cover Letter and Summary | Tailor | Screen 3 | Role and company tailored drafts |
+| 19 | 📧 Recruiter Email and Why Company | Tailor | Screen 3 | Email draft and motivation answer |
+| 20 | 💰 Salary Notice and File Naming | Tailor | Screen 3 | Clean salary, notice and resume file name |
+| 21 | 📋 Queue Builder | Apply | Screen 4 | Selected jobs export to queue.json |
+| 22 | 👀 Dry Run and Fill Plan | Apply | Screen 4 | Preview fields before real applying |
+| 23 | 🎯 Direct ATS Apply Links | Apply | Screen 1 and 4 | Greenhouse, Lever, Ashby direct form links |
+| 24 | 🤖 Headless Possible Portals | Headless | Screen 8 | Greenhouse, Lever, Ashby, Workable, SmartRecruiters |
+| 25 | 🖥 Visible Only Portals | Headless | Screen 8 | LinkedIn, Naukri, Indeed, Workday and similar |
+| 26 | 🔀 Hybrid Recommended Mode | Headless | Screen 4 and 8 | Headless first, visible fallback on gate |
+| 27 | 🎭 Local Playwright Runner | Runner | Local PC | Opens Chromium and fills application forms |
+| 28 | 🧱 Iframe and Shadow DOM Filling | Runner | runner.py | Finds fields inside complex page structures |
+| 29 | 🏷 Label and Autocomplete Mapping | Runner | runner.py | Matches fields by label, name and autocomplete |
+| 30 | 🔽 Dropdown Radio Checkbox Rules | Runner | runner.py | Custom dropdowns and answer rules |
+| 31 | ➡️ Multi-Step Next and Popup Tabs | Runner | runner.py | Continue loop and new tab handling |
+| 32 | 🔐 Captcha OTP Login Pause | Safety | runner.py | User solves gate, runner does not bypass |
+| 33 | ✋ Manual Review Submit Gate | Safety | Screen 4 and runner | Screenshot and review before submit |
+| 34 | 🏁 Success and Validation Detection | Runner | runner.py | Applied, validation error or needs manual |
+| 35 | 🗃 Tracker and Kanban Board | Track | Screen 5 | Editable status and HTML Kanban |
+| 36 | 📅 Follow-Up Notes Interview Stage | Track | Screen 5 | Follow-up plus 7 days and stage notes |
+| 37 | 📊 Plotly Analytics | Insight | Screen 6 | Funnel, portal and daily-limit analytics |
+| 38 | 📤 Results Import Export Audit | Export | Screen 4 and 7 | results.csv import, Excel export, audit log |
+| 39 | 💾 Backup Restore Deploy ZIP | Export | Screen 7 | Full backup and GitHub deploy pack |
+| 40 | ☁️ GitHub Streamlit Deploy and Safety | Final | GitHub | app.py deploy, local runner, manual gates |
 
 ---
 
-## 🧹 Neat Mode
+## 🤖 Headless analysis
 
-Neat Mode is available in the **left sidebar**.
-
-| Item | Neat Mode ON | Neat Mode OFF |
+| Mode | Meaning | Best use |
 |---|---|---|
-| Page width | 1180px clean reading width | 1400px wide workspace |
-| Line spacing | 1.65 relaxed | 1.45 compact |
-| Metric cards | More padding and soft shadow | Compact cards |
-| Best use | Reading, demo, screenshots, presentation | Editing large tables |
-| Look | Calm and neat | Dense and work-focused |
+| Headless | Browser runs without visible window | Direct ATS forms with no login |
+| Visible | Browser window opens on your PC | Login, captcha, OTP and review |
+| Hybrid | Headless first, visible fallback | Recommended for mixed job list |
+| Manual | Job needs human checking | Validation error or unknown form |
+
+### Portal mode table
+
+| Portal type | Portals | Mode |
+|---|---|---|
+| Direct ATS | Greenhouse, Lever, Ashby, Workable, SmartRecruiters | Headless possible |
+| Login job portals | LinkedIn, Naukri, Indeed, Foundit, Shine | Visible only |
+| Enterprise ATS | Workday | Visible only |
+| Startup portals | Wellfound, Instahyre | Visible only |
+
+### Headless safety points
+
+- Headless does **not** bypass captcha.
+- Headless does **not** bypass OTP.
+- Blocked jobs become **Needs Manual** or reopen visible in hybrid mode.
+- Headless inside Streamlit Cloud is **not recommended**.
+- Reason: no user session, shared IP, captcha cannot be solved there.
+- Best setup: Streamlit Cloud dashboard plus local runner on your PC.
 
 ---
 
@@ -171,18 +185,15 @@ Neat Mode is available in the **left sidebar**.
 
 | Screen | Purpose | Main output |
 |---|---|---|
-| 1 Resume Builder | Select role and auto-build resume | Live preview, PDF, DOCX |
-| 2 200 Role Library | Search all finance roles and keywords | Role table and CSV |
-| 3 ATS & JD Match | Paste JD and check keyword score | Matched and missing keywords |
-| 4 Career Toolkit | Cover letter, LinkedIn and interview prep | Career documents |
-| 5 Analytics | Category and keyword charts | Visual analytics |
-| 6 Export & Storage | JSON, localStorage and deploy pack | Backup and ZIP |
-| 7 Advanced Tailor Lab | JD insertion and old resume import | Tailored resume inputs |
-| 8 Resume Doctor | Weak phrases, duplicates and readability | Cleaned bullets |
-| 9 Versions & Bulk Export | Snapshots, clone and bulk PDFs | Version and ZIP files |
-| 10 Career Growth Studio | STAR, salary, roadmap and appraisal | Growth plan |
-| 11 Visual Guide | Animations, flowchart, images and tables | Explanation guide |
-| 12 30 Sections Full Guide | Colorful cards elaborating full app | Searchable 30-section guide |
+| 1 Upload & Map | Upload Excel, map columns, clean jobs | Clean job table |
+| 2 Profile Vault | Profile, resume, skills, answer bank | Ready candidate profile |
+| 3 Match & Tailor | ATS score, missing skills, drafts | Tailored application content |
+| 4 Queue & Apply | Queue, dry run, runner download, results import | queue.json and runner pack |
+| 4B Apply in Browser | Open apply links from Streamlit | Manual browser apply helper |
+| 5 Tracker | Status table and Kanban board | Application pipeline |
+| 6 Analytics | Funnel, portal and daily limit charts | Plotly analytics |
+| 7 Export & Audit | Excel export, audit log, backup, deploy ZIP | Reports and backup |
+| 8 Headless Analysis | Portal mode analysis and health check | Headless or visible decision |
 
 ---
 
@@ -190,57 +201,86 @@ Neat Mode is available in the **left sidebar**.
 
 | Group | Features | Explanation |
 |---|---|---|
-| Auto resume building | F01 to F27 | Roles, summary, skills, bullets, projects and preview |
-| ATS and JD | F15 to F17, F28 to F30, F73 to F74 | Keyword score, missing skills and synonym matching |
-| Career toolkit | F32 to F37, F84 to F94 | Cover letter, LinkedIn, STAR, salary and roadmap |
-| Export and storage | F38 to F50, F80 to F83 | PDF, DOCX, JSON, versions, clone and bulk ZIP |
-| Advanced quality | F51 to F72 | State sync, templates, QR, validation and Resume Doctor |
-| Tailoring | F73 to F79 | JD insertion, company type, transition and old resume import |
-| Neat visual layer | F96 to F105 | Animations, Neat Mode, flowchart, web images and tables |
-| Colorful 30 sections | F106 to F115 | Rainbow CSS, marquee, colorful cards and full app guide |
+| Upload and clean | F01 to F08 | Excel, mapping, URL clean, duplicates, portal, priority |
+| Profile and resume | F09 to F16 | Profile vault, resume parse, skills, answer bank, safety |
+| Match and tailor | F17 to F24 | ATS score, missing skills, cover letter, email drafts |
+| Queue and runner | F25 to F38 | Queue, dry run, auto-fill, upload, captcha and OTP pause |
+| Tracker and analytics | F39 to F46 | Kanban, follow-up, funnel, portal analytics, results import |
+| Export and backup | F47 to F50 | Excel export, audit log, backup, deploy ZIP |
+| v2 advanced runner | F51 to F60 | RapidFuzz, direct ATS, iframe, shadow DOM, hybrid mode |
 
 ---
 
-## 🎨 Template comparison table
+## 📥 Excel format table
 
-| Template | Look | Best for | ATS safety |
-|---|---|---|---|
-| Modern | Color header | Most finance roles | High |
-| Classic | Centered clean header | Bank and traditional companies | High |
-| Executive | Dark navy and gold | Manager and leadership | Medium |
-| Minimal | White and simple | Clean professional profile | High |
-| ATS Plain | No photo, no QR, simple text | Portal upload | Highest |
-
----
-
-## 📦 Export decision table
-
-| Format | Use when | Editable |
+| Column | Required | Example |
 |---|---|---|
-| PDF | Sending to recruiter | No |
-| DOCX | Editing later in Word | Yes |
-| TXT | Portal paste or ATS text box | Yes |
-| HTML | Browser preview or print | Yes |
-| ZIP | Bulk roles or all formats | Inside files |
-| JSON | Backup and restore profile | Yes |
+| Company | Yes | ABC Fintech |
+| Role | Yes | Accountant |
+| Link | Yes | https://www.naukri.com/job-listings-demo |
+| Location | Optional | Bengaluru |
+| Salary | Optional | 6 LPA |
+| Deadline | Optional | 2026-12-31 |
+| JD | Recommended | Excel GST TDS accounting |
+| Recruiter Email | Optional | recruiter@example.com |
+| Priority | Optional | High |
+| Status | Optional | Not Applied |
+| Notes | Optional | Referral needed |
+
+Column names can vary. RapidFuzz fuzzy mapping tries to match names like Job URL, Apply Link, Company Name and Job Title.
 
 ---
 
-## 🚀 Quick start points
+## 👤 Profile vault table
 
-1. Open **1 Resume Builder**.
-2. Select **category, role, seniority and industry**.
-3. Fill **name, email, phone, location, LinkedIn, companies and education**.
-4. Review auto **summary, skills, bullets, achievements and projects**.
-5. Remove anything that is **not true** for you.
-6. Open **3 ATS & JD Match** and paste the job description.
-7. Open **7 Advanced Tailor Lab** and insert only true missing keywords.
-8. Open **8 Resume Doctor** and apply cleaned bullets.
-9. Download **PDF** from Screen 1.
-10. Use **ATS Plain** template for portal uploads.
-11. Save a snapshot in **9 Versions & Bulk Export** for every company or role.
-12. Open **11 Visual Guide** anytime to see flowchart, images, points and tables.
-13. Open **12 · 30 Sections Full Guide** to read the full app elaboration in colorful animated cards.
+| Profile item | Why needed |
+|---|---|
+| Name | Application form identity |
+| Email | Recruiter contact and login hint |
+| Phone | OTP and recruiter call |
+| Location | City and relocation answers |
+| LinkedIn | Profile link field |
+| Current role and company | Experience questions |
+| Total experience | Eligibility questions |
+| Notice period | Joining questions |
+| Expected salary | CTC questions |
+| Resume file | Upload field |
+| Answer bank | Why role, why company, strengths |
+
+Profile completeness gate stops queue creation when important profile items are missing.
+
+---
+
+## 🎭 Local runner workflow
+
+| Step | Action | Output |
+|---:|---|---|
+| 1 | Open Screen 4 Queue & Apply | Selected jobs ready |
+| 2 | Download queue.json | Job queue file |
+| 3 | Keep runner.py and queue.json in same folder | Local runner setup |
+| 4 | Install local requirements | Playwright ready |
+| 5 | Install Chromium | Browser ready |
+| 6 | Run python runner.py | Auto-fill starts |
+| 7 | Solve login, captcha or OTP when paused | Runner continues |
+| 8 | Review before submit if manual gate is on | Safe submission |
+| 9 | Import results.csv in Screen 4 | Tracker updated |
+
+### Local runner commands
+
+```bash
+pip install -r requirements_local.txt
+playwright install chromium
+python runner.py
+```
+
+Keep these files in the same local folder:
+
+```text
+runner.py
+queue.json
+requirements_local.txt
+your_resume.pdf
+```
 
 ---
 
@@ -248,14 +288,16 @@ Neat Mode is available in the **left sidebar**.
 
 | Step | Action |
 |---:|---|
-| 1 | Open your GitHub resume builder repo |
-| 2 | Replace `app.py` with the new neat revised `app.py` |
-| 3 | Replace `requirements.txt` with the new `requirements.txt` |
-| 4 | Replace `README.md` with this neat README |
-| 5 | Commit changes |
-| 6 | Open Streamlit Cloud app |
-| 7 | Wait for redeploy, or click Manage app and Reboot |
-| 8 | Check Screen 11 Visual Guide after deploy |
+| 1 | Create GitHub repo |
+| 2 | Upload `app.py` to repo root |
+| 3 | Upload `requirements.txt` to repo root |
+| 4 | Upload `README.md` to repo root |
+| 5 | Optional: upload `sample_jobs.xlsx` |
+| 6 | Open share.streamlit.io |
+| 7 | Click Create app |
+| 8 | Select repo and branch |
+| 9 | Main file path: `app.py` |
+| 10 | Deploy and open app |
 
 Main file path in Streamlit Cloud:
 
@@ -269,59 +311,119 @@ app.py
 
 | File | Purpose |
 |---|---|
-| `app.py` | Full Streamlit app code, 200 roles, 115 features, 12 screens, colorful CSS and 30 sections |
-| `requirements.txt` | Python packages for Streamlit Cloud |
-| `README.md` | Neat explanation with flowchart, images, points and tables |
-| `sample_resume_v2.pdf` | Sample generated resume PDF |
+| `app.py` | Streamlit dashboard, 60 features, 9 screens |
+| `runner.py` | Local Playwright auto-fill runner |
+| `requirements.txt` | Streamlit Cloud packages |
+| `requirements_local.txt` | Local runner packages including Playwright |
+| `README.md` | Neat animated standard guide with 40 aspects |
+| `sample_jobs.xlsx` | Sample job upload file |
+| `queue.json` | Generated from Screen 4 for local runner |
+| `results.csv` | Generated by runner and imported back |
 
 ---
 
 ## 📦 Requirements table
 
-| Package | Why it is needed |
-|---|---|
-| streamlit | Web app UI |
-| pandas | Tables and role library |
-| reportlab | PDF resume and cover letter |
-| python-docx | DOCX export and old resume import |
-| plotly | Analytics charts |
-| PyPDF2 | Import old resume PDF text |
-| qrcode[pil] | LinkedIn QR code in resume |
+| Package | Where | Why needed |
+|---|---|---|
+| streamlit | Cloud and local | Web app UI |
+| pandas | Cloud and local | Excel and table handling |
+| openpyxl | Cloud and local | Excel read and write |
+| pypdf | Cloud and local | Resume PDF parsing |
+| python-docx | Cloud and local | Resume DOCX parsing |
+| rapidfuzz | Cloud and local | Fuzzy column mapping |
+| plotly | Cloud and local | Analytics charts |
+| playwright | Local only | Browser auto-fill runner |
+
+### requirements.txt
 
 ```text
 streamlit>=1.40
 pandas>=2.2
-reportlab>=4.2
+openpyxl>=3.1
+pypdf>=4.2
 python-docx>=1.1
+rapidfuzz>=3.9
 plotly>=5.22
-PyPDF2>=3.0
-qrcode[pil]>=7.4
+```
+
+### requirements_local.txt
+
+```text
+streamlit>=1.40
+pandas>=2.2
+openpyxl>=3.1
+pypdf>=4.2
+python-docx>=1.1
+rapidfuzz>=3.9
+plotly>=5.22
+playwright>=1.45
 ```
 
 ---
 
-## 🛠 Bug fixes in neat revised code
+## 🚦 Status meaning table
 
-| Bug | Fix |
-|---|---|
-| Screen 10 routing conflict with Screen 1 | Exact screen routing with screen number and separator |
-| Import and restore not updating builder fields | Stable profile widget keys and sync after import |
-| Experience years not changing with seniority | Years auto-sync per seniority |
-| Same bullets under both companies | Separate bullets for current and previous company |
-| Photo PDF crash risk | Safe image validation and fallback |
-| Template names only changing color | Real Modern, Classic, Executive, Minimal and ATS Plain layouts |
-| Duplicate skills and certifications | Automatic cleanup |
-| Theme placeholder replacing letters inside words | Safe placeholder tokens for palette colors |
-| Readability counting headings | Calculated from summary, bullets and achievements |
-| No visual explanation | Screen 11 with flowchart, images, points and tables |
-| App explanation not full | Screen 12 with 30 colorful elaborated sections |
+| Status | Meaning | Next action |
+|---|---|---|
+| Not Applied | Job loaded only | Add to queue |
+| Queued | Ready in queue.json | Run runner |
+| Applied | Submitted successfully | Follow up after 7 days |
+| Needs Manual | Captcha, OTP, login or validation blocked | Open visible and finish |
+| Skipped | Duplicate, blacklist or error | Check notes |
+| Interview | Recruiter moved stage | Prepare interview |
+| Rejected | Closed negative | Archive |
+| Offer | Final positive stage | Verify offer letter |
 
 ---
 
-## 📝 Notes
+## 🛠 Troubleshooting table
 
-- Dummy skills, companies, achievements and projects are **standard editable samples**.
-- Always edit the resume so every point is **true for you**.
-- Salary ranges are **indicative India estimates**, not a guarantee.
-- Web images load from Unsplash URLs and need internet in browser.
-- Resume PDF generation works inside Streamlit without any paid API.
+| Problem | Reason | Fix |
+|---|---|---|
+| Excel columns not mapped | Column names very different | Rename to Company, Role, Link, JD |
+| Queue not created | Profile incomplete | Fill Profile Vault and resume |
+| Runner opens but does not fill | Form labels unknown | Use dry run and fill-plan preview |
+| Captcha appears | Portal protection | Solve manually in visible browser |
+| OTP appears | Login verification | Enter OTP manually |
+| Headless job blocked | Login or validation gate | Use hybrid visible fallback |
+| Resume not uploaded | File path missing | Keep resume path correct in profile |
+| Results not updated | results.csv not imported | Import in Screen 4 |
+| Streamlit deploy error | Wrong main file | Set main file path to app.py |
+| Playwright browser missing | Chromium not installed | Run playwright install chromium |
+
+---
+
+## 🚀 Quick start points
+
+1. Deploy `app.py` and `requirements.txt` on Streamlit Cloud.
+2. Open **1 Upload & Map** and upload Excel or load demo jobs.
+3. Open **2 Profile Vault** and fill profile, resume and answer bank.
+4. Open **3 Match & Tailor** and check ATS score for important jobs.
+5. Open **8 Headless Analysis** and understand portal mode.
+6. Open **4 Queue & Apply**, select jobs and download `queue.json`.
+7. On your PC, keep `runner.py` and `queue.json` in same folder.
+8. Run local runner commands.
+9. Solve login, captcha and OTP only when runner pauses.
+10. Review before submit when manual gate asks.
+11. Import `results.csv` back into Screen 4.
+12. Track follow-up in **5 Tracker** and analytics in **6 Analytics**.
+
+---
+
+## 🛡 Safety notes
+
+- This app does not bypass captcha.
+- This app does not bypass OTP.
+- This app does not store passwords.
+- Sensitive fields like Aadhaar, PAN, bank account, CVV and PIN are guarded.
+- Use manual review before submit for important jobs.
+- Apply only to genuine jobs and edit answers so every point is true.
+- Respect portal rules and daily application limits.
+- Headless mode is for direct ATS convenience, not for avoiding portal security.
+
+---
+
+## 📝 v2 upgrades summary
+
+RapidFuzz fuzzy column mapping, pypdf resume parsing, Plotly analytics, direct ATS apply links, profile completeness gate, iframe and shadow-DOM filling, label and autocomplete mapping, custom dropdowns, radio and checkbox rules, multi-step Next loop, popup tab handling, success and validation detection, headless and hybrid modes, Screen 8 headless analysis and health-check self-tests.
